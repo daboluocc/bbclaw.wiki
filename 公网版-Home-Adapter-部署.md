@@ -1,6 +1,8 @@
-# 公网版 Home Adapter 部署手册
+# 公网版 Adapter 部署手册
 
-本文介绍如何在家中部署 `bbclaw-home-adapter`，让 BBClaw 设备在外出时也能通过公网使用语音助手。
+本文介绍如何在家中部署 `bbclaw-adapter`（公网模式），让 BBClaw 设备在外出时也能通过公网使用语音助手。
+
+> 局域网版和公网版使用同一个二进制文件，通过 `ADAPTER_MODE` 环境变量区分运行模式。
 
 ---
 
@@ -49,6 +51,9 @@ chmod +x bbclaw-home-adapter
 创建 `.env.home` 配置文件：
 
 ```bash
+# 运行模式：cloud = 公网中转
+ADAPTER_MODE=cloud
+
 # Cloud 连接
 CLOUD_WS_URL=wss://bbclaw.daboluo.cc/ws
 CLOUD_AUTH_TOKEN=你的cloud认证token
@@ -62,9 +67,10 @@ OPENCLAW_WS_URL=ws://127.0.0.1:18789
 
 | 变量 | 说明 |
 |------|------|
+| `ADAPTER_MODE` | 必须设为 `cloud` |
 | `CLOUD_WS_URL` | BBClaw Cloud 的 WebSocket 地址 |
 | `CLOUD_AUTH_TOKEN` | 认证 token，在 bbclaw.daboluo.cc 注册后获取 |
-| `HOME_SITE_ID` | 你的家庭站点 ID，用于 Cloud 路由消息到正确的 Home Adapter |
+| `HOME_SITE_ID` | 你的家庭站点 ID，用于 Cloud 路由消息到正确的 Adapter |
 | `OPENCLAW_WS_URL` | 本地 OpenClaw Gateway 的 WebSocket 地址 |
 
 ---
@@ -178,11 +184,11 @@ sudo systemctl start bbclaw-home-adapter
 - 确认本地 OpenClaw Gateway 正在运行且 `OPENCLAW_WS_URL` 可达
 - 检查 OpenClaw 的 agent 配置是否正常
 
-### Home Adapter 与局域网 Adapter 的区别
+### 局域网模式与公网模式的区别
 
-| | 局域网 Adapter | Home Adapter |
+| | 局域网模式 | 公网模式 |
 |---|---|---|
-| 二进制 | `bbclaw-adapter` | `bbclaw-home-adapter` |
+| 环境变量 | `ADAPTER_MODE=local`（默认） | `ADAPTER_MODE=cloud` |
 | 连接方向 | 设备直连 Adapter | Adapter 主动连 Cloud |
 | 音频处理 | Adapter 本地做 ASR | Cloud 做 ASR |
 | 网络要求 | 同一 WiFi | 家中能上网即可 |
@@ -219,6 +225,7 @@ sudo systemctl start bbclaw-home-adapter
 在 ~/bbclaw/ 下创建 .env.home：
 
 ```
+ADAPTER_MODE=cloud
 CLOUD_WS_URL=wss://bbclaw.daboluo.cc/ws
 CLOUD_AUTH_TOKEN=<你的token>
 HOME_SITE_ID=<你的家庭站点ID>
