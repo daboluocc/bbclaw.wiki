@@ -31,10 +31,10 @@ BBClaw 设备 --[任意网络]--> BBClaw Cloud --[WebSocket]--> Home Adapter --[
 
 | 平台 | 一键下载 |
 |------|----------|
-| macOS (Apple Silicon) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-darwin-arm64` |
-| macOS (Intel) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-darwin-amd64` |
-| Linux (x86_64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-linux-amd64` |
-| Linux (ARM64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-linux-arm64` |
+| macOS (Apple Silicon) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-darwin-arm64` |
+| macOS (Intel) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-darwin-amd64` |
+| Linux (x86_64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-linux-amd64` |
+| Linux (ARM64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-linux-arm64` |
 
 下载后赋予执行权限：
 
@@ -73,7 +73,7 @@ OPENCLAW_WS_URL=ws://127.0.0.1:18789
 
 ```bash
 set -a; source .env.home; set +a
-./bbclaw-home-adapter-darwin-arm64
+./bbclaw-adapter-darwin-arm64
 ```
 
 看到类似以下日志即表示连接成功：
@@ -101,7 +101,7 @@ waiting for device transcripts...
     <string>com.bbclaw.home-adapter</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/path/to/bbclaw-home-adapter-darwin-arm64</string>
+        <string>/path/to/bbclaw-adapter-darwin-arm64</string>
     </array>
     <key>EnvironmentVariables</key>
     <dict>
@@ -141,7 +141,7 @@ After=network.target
 
 [Service]
 EnvironmentFile=/path/to/.env.home
-ExecStart=/path/to/bbclaw-home-adapter-linux-amd64
+ExecStart=/path/to/bbclaw-adapter-linux-amd64
 Restart=always
 RestartSec=5
 
