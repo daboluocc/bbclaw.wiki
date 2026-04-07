@@ -34,6 +34,7 @@ make -C firmware monitor
 ## 文档导航
 
 - [使用手册](使用手册) — 从零开始：烧录固件、安装 Adapter、验证连接
+- [公网版 Home Adapter 部署](公网版-Home-Adapter-部署) — 在家中部署 Home Adapter，支持设备外出使用
 
 ## 相关链接
 
