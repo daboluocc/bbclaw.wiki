@@ -1,6 +1,6 @@
 # BBClaw Wiki
 
-BBClaw 是 [OpenClaw](https://github.com/nicepkg/openclaw) 生态中的第一方硬件节点，面向本地优先的低延迟语音与通知交互。
+BBClaw 是基于 [OpenClaw](https://github.com/nicepkg/openclaw) 生态的第三方硬件节点，面向本地优先的低延迟语音与通知交互。
 
 ## 功能
 
