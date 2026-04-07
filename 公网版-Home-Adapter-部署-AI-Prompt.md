@@ -19,12 +19,14 @@
 
 ### 1. 检测系统并下载
 
-从 GitHub Release 下载最新版 bbclaw-home-adapter：
-- 仓库：zhoushoujianwork/bbclaw
-- 用 gh 或 curl 下载，自动检测当前系统架构（darwin/linux, amd64/arm64）
-- 下载到 ~/bbclaw/ 目录，赋予执行权限
+自动检测当前系统架构，用对应的固定链接下载最新版到 ~/bbclaw/ 目录：
 
-如果 Release 中没有 bbclaw-home-adapter，则下载 bbclaw-adapter（当前版本 adapter 同时包含 home 功能）。
+- macOS ARM: `curl -L -o ~/bbclaw/bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-darwin-arm64`
+- macOS Intel: `curl -L -o ~/bbclaw/bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-darwin-amd64`
+- Linux x86_64: `curl -L -o ~/bbclaw/bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-linux-amd64`
+- Linux ARM64: `curl -L -o ~/bbclaw/bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-adapter-linux-arm64`
+
+下载后赋予执行权限。
 
 ### 2. 创建配置文件
 

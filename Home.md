@@ -21,7 +21,7 @@ BBClaw 是基于 [OpenClaw](https://github.com/nicepkg/openclaw) 生态的第三
 ## 快速开始
 
 ```bash
-git clone https://github.com/zhoushoujianwork/bbclaw.git
+git clone https://github.com/daboluocc/bbclaw.git
 cd bbclaw
 make -C firmware init      # 首次：目标 esp32s3 + 生成 sdkconfig
 make -C firmware build
@@ -38,6 +38,6 @@ make -C firmware monitor
 
 ## 相关链接
 
-- [GitHub 仓库](https://github.com/zhoushoujianwork/bbclaw)
-- [Releases 下载](https://github.com/zhoushoujianwork/bbclaw/releases)
+- [GitHub 仓库](https://github.com/daboluocc/bbclaw)
+- [Releases 下载](https://github.com/daboluocc/bbclaw/releases)
 - [BBClaw Cloud](https://bbclaw.daboluo.cc)

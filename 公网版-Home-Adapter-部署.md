@@ -27,19 +27,19 @@ BBClaw 设备 --[任意网络]--> BBClaw Cloud --[WebSocket]--> Home Adapter --[
 
 ## 第一步：下载
 
-前往 [Releases](https://github.com/zhoushoujianwork/bbclaw/releases) 页面，下载 **internet（公网）** 版本中的 `bbclaw-home-adapter`：
+前往 [Releases](https://github.com/daboluocc/bbclaw/releases) 页面下载，或使用以下固定链接（始终指向最新版）：
 
-| 平台 | 文件名 |
-|------|--------|
-| macOS (Apple Silicon) | `bbclaw-home-adapter-darwin-arm64` |
-| macOS (Intel) | `bbclaw-home-adapter-darwin-amd64` |
-| Linux (x86_64) | `bbclaw-home-adapter-linux-amd64` |
-| Linux (ARM64) | `bbclaw-home-adapter-linux-arm64` |
+| 平台 | 一键下载 |
+|------|----------|
+| macOS (Apple Silicon) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-darwin-arm64` |
+| macOS (Intel) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-darwin-amd64` |
+| Linux (x86_64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-linux-amd64` |
+| Linux (ARM64) | `curl -L -o bbclaw-home-adapter https://github.com/daboluocc/bbclaw/releases/latest/download/bbclaw-home-adapter-linux-arm64` |
 
 下载后赋予执行权限：
 
 ```bash
-chmod +x bbclaw-home-adapter-*
+chmod +x bbclaw-home-adapter
 ```
 
 ---

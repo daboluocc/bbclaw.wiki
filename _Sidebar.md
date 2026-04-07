@@ -10,6 +10,6 @@
 ---
 
 **链接**
-- [GitHub 仓库](https://github.com/zhoushoujianwork/bbclaw)
-- [Releases](https://github.com/zhoushoujianwork/bbclaw/releases)
+- [GitHub 仓库](https://github.com/daboluocc/bbclaw)
+- [Releases](https://github.com/daboluocc/bbclaw/releases)
 - [BBClaw Cloud](https://bbclaw.daboluo.cc)
