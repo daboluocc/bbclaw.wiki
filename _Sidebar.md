@@ -5,6 +5,7 @@
 **快速入门**
 - [使用手册](使用手册)
 - [公网版 Home Adapter 部署](公网版-Home-Adapter-部署)
+- [↳ AI Prompt 一键部署](公网版-Home-Adapter-部署-AI-Prompt)
 
 ---
 
