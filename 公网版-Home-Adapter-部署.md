@@ -1,8 +1,8 @@
-# 公网版 Adapter 部署手册
+# 公网版 Home Adapter 部署手册
 
-本文介绍如何在家中部署 `bbclaw-adapter`（公网模式），让 BBClaw 设备在外出时也能通过公网使用语音助手。
+本文介绍如何在家中部署 **同一 Release 里的 `bbclaw-adapter` 二进制**，在 **`ADAPTER_MODE=cloud`** 下作为 Home Adapter 运行，让 BBClaw 设备在外出时也能通过公网使用语音助手。
 
-> 局域网版和公网版使用同一个二进制文件，通过 `ADAPTER_MODE` 环境变量区分运行模式。
+> 与局域网版共用 **一个** `bbclaw-adapter-*` 可执行文件；仅通过环境变量 **`ADAPTER_MODE=cloud`** 与一组 Cloud 相关变量切换为 Home Adapter，**不需要**单独下载「home-adapter」包或 `-c` 配置文件。
 
 ---
 
@@ -70,17 +70,21 @@ OPENCLAW_WS_URL=ws://127.0.0.1:18789
 | `ADAPTER_MODE` | 必须设为 `cloud` |
 | `CLOUD_WS_URL` | BBClaw Cloud 的 WebSocket 地址 |
 | `CLOUD_AUTH_TOKEN` | 认证 token，在 bbclaw.daboluo.cc 注册后获取 |
-| `HOME_SITE_ID` | 你的家庭站点 ID，用于 Cloud 路由消息到正确的 Adapter |
-| `OPENCLAW_WS_URL` | 本地 OpenClaw Gateway 的 WebSocket 地址 |
+| `HOME_SITE_ID` | 家庭站点 ID，用于 Cloud 路由；**可省略**，省略时 Adapter 会用本机稳定派生的 UUID（同一机器上保持不变） |
+| `OPENCLAW_WS_URL` | 本地 OpenClaw Gateway 的 WebSocket 地址（默认常为 `ws://127.0.0.1:18789`） |
 
 ---
 
 ## 第三步：启动
 
+在放置二进制与 `.env.home` 的目录执行（将文件名换成你的平台）：
+
 ```bash
 set -a; source .env.home; set +a
 ./bbclaw-adapter-darwin-arm64
 ```
+
+`ADAPTER_MODE` **必须**为 `cloud`；二进制不接受 `-c`，配置全靠环境变量。
 
 看到类似以下日志即表示连接成功：
 
@@ -111,6 +115,8 @@ waiting for device transcripts...
     </array>
     <key>EnvironmentVariables</key>
     <dict>
+        <key>ADAPTER_MODE</key>
+        <string>cloud</string>
         <key>CLOUD_WS_URL</key>
         <string>wss://bbclaw.daboluo.cc/ws</string>
         <key>CLOUD_AUTH_TOKEN</key>

@@ -29,7 +29,9 @@ make -C firmware flash
 make -C firmware monitor
 ```
 
-详细步骤请看 👉 [使用手册](使用手册)
+**Adapter**：从 [Releases](https://github.com/daboluocc/bbclaw/releases) 下载 `bbclaw-adapter-*` 单一二进制，用 `ADAPTER_MODE=local` / `cloud` 区分局域网与公网 Home Adapter（配置为环境变量，见 [使用手册](使用手册)）。
+
+固件烧录与配网完整步骤 👉 [使用手册](使用手册)
 
 ## 文档导航
 
